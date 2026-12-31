@@ -1,17 +1,16 @@
-BENDY ON REPEAT — private source (keep this OUT of any public repo)
+BENDY ON REPEAT — website files
 
-This folder holds the readable portfolio content and original images.
-data.json on the website is built from it and encrypted with the access code.
-If these files are public, anyone can read the case studies without the code.
+index.html   The whole site (design, code, password screen).
+data.json    All portfolio content and images, encrypted with the access code.
 
-  src/content.py   All text (EN/TH): projects, case studies, capabilities, about, contact, UI labels
-  img/             Images used by the case studies (webp/jpg)
-  build.py         Encrypts everything into data.json
+To put it online, upload both files together to any static host
+(Cloudflare Pages, Netlify, Vercel or GitHub Pages). Keep them in the same folder.
 
-To change content or the access code:
-  1. Edit src/content.py (text) or add images to img/ and reference them by file name.
-  2. To change the access code, edit CODE = "BDY001" in build.py.
-     The site checks the code ignoring case and spaces.
-  3. Run:  pip install cryptography
-           python3 build.py
-  4. Copy the new data.json next to index.html in the website repo and push.
+The site loads React from cdnjs.cloudflare.com and the Thai font from Google Fonts,
+so it needs an internet connection to run. It will not work by double-clicking
+index.html on your computer, because browsers block loading data.json from a file.
+To preview locally, run a small web server in this folder, for example:
+  python3 -m http.server 8000
+then open http://localhost:8000
+
+Changing the access code means re-encrypting data.json. Ask Claude to rebuild it.

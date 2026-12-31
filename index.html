@@ -100,21 +100,25 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 nav{display:flex;gap:2px;margin-left:auto}
 nav button{min-height:44px;padding:0 12px;font-size:15px;font-weight:600;border-radius:999px;position:relative;white-space:nowrap}
 nav button:hover{background:#F4F2EE}
+.navx{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:600;border-radius:999px;color:inherit;text-decoration:none;white-space:nowrap}
+.navx:hover{background:#F4F2EE}
+.navx span{margin-left:3px}
 nav button[aria-current=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--ink)}
 @media(max-width:760px){.top{flex-wrap:wrap;gap:0 12px;padding-bottom:4px}.top .lang{margin-left:auto}nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}nav button{padding:0 10px}.logo span{font-size:15px}}
-@media(max-width:400px){nav button{padding:0 9px;font-size:14px}}
+@media(max-width:400px){nav button,.navx{padding:0 9px;font-size:14px}}@media(max-width:760px){nav button,.navx{padding:0 6px}nav button[aria-current=true]::after{left:6px;right:6px}nav>*{flex:none}}@media(max-width:360px){nav button,.navx{padding:0 6px;font-size:13.5px}}
 </style>
 
 <style>
 /* Intro */
-.intro{padding-block:clamp(24px,3.4vw,48px) clamp(20px,2.4vw,32px);min-height:clamp(200px,30svh,340px);display:flex;flex-direction:column}
+.intro{padding-block:clamp(24px,3.4vw,48px) clamp(20px,2.4vw,32px);min-height:clamp(180px,calc(30svh - 20px),320px);display:flex;flex-direction:column}
 .intro .ig{flex:1;align-items:stretch}
 .intro .ig>div{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(16px,2.8vh,32px)}
-@media(max-width:760px){.intro{min-height:clamp(200px,30svh,300px)}}
+@media(max-width:760px){.intro{min-height:clamp(180px,calc(30svh - 20px),280px)}}
 .ig{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hello{font-size:17px;font-weight:600;color:var(--mut);margin-bottom:10px}
 .loop{font-size:clamp(30px,5vw,72px);line-height:1.04;max-width:22ch}
 .loop .l1{display:block;text-wrap:balance}
+.loop .hl{display:block}.loop .hm{color:var(--mint)}.loop .hb{color:var(--brown)}
 .loop .k2{margin-top:.5em;font-size:.42em;font-weight:400;letter-spacing:-.01em;line-height:1.35;max-width:40ch}
 :lang(th) .loop{line-height:1.25}
 .loop .k2{color:var(--mut)}
@@ -127,6 +131,18 @@ nav button[aria-current=true]::after{content:"";position:absolute;left:12px;righ
 .facts dd{margin:3px 0 0;font-size:14px;font-weight:500;line-height:1.35}
 @media(max-width:820px){.ig{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts div:last-child{grid-column:1/-1}}
+/* First screen: hero + capabilities fit the viewport together */
+@media(min-width:901px) and (min-height:540px){
+.fold{min-height:calc(100svh - 85px);display:flex;flex-direction:column}
+.fold .intro{flex:1;min-height:0;width:100%;box-sizing:border-box;padding-block:clamp(14px,3svh,48px) clamp(12px,2.4svh,32px)}
+.fold .intro .ig>div{justify-content:center}
+.fold .loop{font-size:clamp(30px,min(5vw,7svh),84px);max-width:30ch}
+.fold :lang(th) .loop,:lang(th) .fold .loop{line-height:1.16}
+.fold #caps{flex:none;padding-block:clamp(16px,2.6svh,40px) 102px}
+.fold .caph{margin-bottom:clamp(8px,1.6svh,18px)}
+.fold .row{grid-template-columns:repeat(6,minmax(0,22svh));justify-content:space-between}
+.fold .row li .cap2{margin-top:clamp(20px,3svh,30px)}
+}
 </style>
 
 <style>
@@ -410,7 +426,7 @@ html.alock{overflow:hidden}
 .caph h2{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .caph p{font-size:15px;font-weight:500;max-width:46ch;color:var(--mut)}
 .shelf{max-width:var(--w);margin:0 auto;padding-inline:var(--g);position:relative}
-.row{list-style:none;margin:0;padding:0 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);position:relative;z-index:1}
+.row{list-style:none;margin:0;padding:0 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);position:relative;z-index:1}
 .row li{display:flex;flex-direction:column}
 .alb{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:3px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .alb:hover,.alb:focus-visible{transform:translateY(-12px);z-index:3}
@@ -455,6 +471,9 @@ html.alock{overflow:hidden}
 .bk small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 :lang(th) .bk small{letter-spacing:.02em;text-transform:none;font-size:12px}
 .bnotes p{font-size:clamp(15px,2.5cqw,18px);line-height:1.5;max-width:34ch}
+.bnotes p.bmsg{font-size:clamp(18px,3.2cqw,24px);font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:4px 0 10px}
+.btr em.tlk{color:var(--ink);font-weight:600}
+.btr small.tld{display:block;font-size:12.5px;line-height:1.45;color:var(--mut);margin:4px 0 0;font-weight:400;letter-spacing:0;text-transform:none}
 .bnotes figure{margin:clamp(14px,3cqw,22px) 0 0;max-width:86%}
 .bnotes img{width:100%;border:1px solid rgb(28 23 20/.2);background:#fff;filter:grayscale(.15)}
 .bnotes figcaption{font-size:11px;color:var(--mut);margin-top:6px}
@@ -519,6 +538,13 @@ html.alock{overflow:hidden}
 footer{position:relative;z-index:1;border-top:2px solid var(--ink);padding-block:18px 110px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:760px){.cbody{grid-template-columns:minmax(0,1fr)}}
+#contact .wrap{text-align:center}
+#contact .ch{margin-inline:auto}
+#contact .cbody{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:28px}
+#contact .cbody p{margin-inline:auto;text-wrap:balance}
+#contact .acts{justify-content:center}
+#contact .acts a,#contact .acts span{text-align:left}
+#contact footer{justify-content:center}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -531,8 +557,8 @@ const { createElement: h, Fragment, useState, useEffect, useLayoutEffect, useRef
 const RESUME = "https://drive.google.com/file/d/1ki2z5E_iW2OLd7ZWFuxICbKxS-jAJyEy/view?usp=drive_link";
 const LINKEDIN = "https://www.linkedin.com/in/benn-orawan";
 const GATE = {
-  en: { h: "For your eyes only.", p: "A collection of my work, on repeat.", ph: "Enter access code", go: "Unlock portfolio", req: "Request access", reqp: "Don't have a code yet? Ask Bendy for one through whoever shared this link with you.", bad: "That code didn't work. Check it and try again.", empty: "Enter your access code first.", load: "Unlocking…", ok: "Welcome in.", label: "Access code", lang: "Language", show: "Show access code", hide: "Hide access code", foot: "Designed by Bendy © 2026" },
-  th: { h: "เฉพาะคุณเท่านั้น", p: "รวมผลงานของฉัน ที่เปิดวนซ้ำได้เสมอ", ph: "กรอกรหัสเข้าชม", go: "เข้าชมผลงาน", req: "ขอรหัสเข้าชม", reqp: "ยังไม่มีรหัส? ขอรหัสจากเบนดี้ได้ผ่านคนที่ส่งลิงก์นี้ให้คุณ", bad: "รหัสนี้ใช้ไม่ได้ ลองตรวจสอบแล้วกรอกใหม่อีกครั้งนะ", empty: "กรอกรหัสเข้าชมก่อนนะ", load: "กำลังเปิด…", ok: "ยินดีต้อนรับ", label: "รหัสเข้าชม", lang: "ภาษา", show: "แสดงรหัส", hide: "ซ่อนรหัส", foot: "ออกแบบโดย Bendy © 2026" },
+  en: { h: "For your eyes only.", p: "A collection of my work, on repeat.", ph: "Enter access code", go: "Unlock portfolio", req: "Request access", reqp: "Don't have a code yet? Ask Bendy for one through whoever shared this link with you.", bad: "That code didn't work. Check it and try again.", insecure: "This page needs a secure https connection to unlock. Open it with https:// in front and try again.", empty: "Enter your access code first.", load: "Unlocking…", ok: "Welcome in.", label: "Access code", lang: "Language", show: "Show access code", hide: "Hide access code", foot: "Designed by Bendy © 2026" },
+  th: { h: "เฉพาะคุณเท่านั้น", p: "รวมผลงานของฉัน ที่เปิดวนซ้ำได้เสมอ", ph: "กรอกรหัสเข้าชม", go: "เข้าชมผลงาน", req: "ขอรหัสเข้าชม", reqp: "ยังไม่มีรหัส? ขอรหัสจากเบนดี้ได้ผ่านคนที่ส่งลิงก์นี้ให้คุณ", bad: "รหัสนี้ใช้ไม่ได้ ลองตรวจสอบแล้วกรอกใหม่อีกครั้งนะ", insecure: "หน้านี้ต้องเปิดผ่านการเชื่อมต่อที่ปลอดภัย (https) ถึงจะเข้าได้ ลองเปิดโดยพิมพ์ https:// นำหน้า แล้วกรอกรหัสอีกครั้ง", empty: "กรอกรหัสเข้าชมก่อนนะ", load: "กำลังเปิด…", ok: "ยินดีต้อนรับ", label: "รหัสเข้าชม", lang: "ภาษา", show: "แสดงรหัส", hide: "ซ่อนรหัส", foot: "ออกแบบโดย Bendy © 2026" },
 };
 
 /* ---------- Signature graphics ---------- */
@@ -637,6 +663,7 @@ function Gate({ lang, setLang, onIn, onDone }) {
     e.preventDefault();
     if (st === "loading" || st === "ok") return;
     if (!v.trim()) { setMsg("empty"); setSt("bad"); inp.current?.focus(); return; }
+    if (!window.isSecureContext || !window.crypto?.subtle) { setMsg("insecure"); setSt("bad"); return; }
     setSt("loading"); setMsg("");
     let data = null;
     try { data = await unlock(v); } catch (err) { data = null; }
@@ -723,8 +750,8 @@ function Metrics({ b, t }) {
     b.src && h("p", { className: "src" }, t(b.src))));
 }
 
-const COLOR = { join: "var(--butter)", dcc: "var(--blue)", ct1: "var(--brown)", scan: "var(--mint)" };
-const THUMB = { join: "join-home.webp", dcc: "dcc-home.webp", ct1: "ct1-card-redz.webp", scan: "sr-home.webp" };
+const COLOR = { join: "var(--butter)", dcc: "var(--blue)", ct1: "var(--brown)", scan: "var(--mint)", pts: "var(--brown)" };
+const THUMB = { join: "join-home.webp", dcc: "dcc-home.webp", ct1: "ct1-card-redz.webp", scan: "sr-home.webp", pts: "pts-list.webp" };
 
 /* ---------- Case study body (inside the overlay) ---------- */
 function CaseBody({ id, D, t }) {
@@ -859,6 +886,7 @@ const shuffled = (ids, keep) => { let a; do { a = ids.slice(); for (let i = a.le
 
 /* ---------- Capabilities record shelf ---------- */
 const ALB = {
+  ucd: { bg: "var(--ink)", ink: "var(--paper)", label: "var(--mint)", art: "person" },
   biz: { bg: "var(--butter)", ink: "var(--ink)", label: "var(--brown)", art: "ast" },
   strat: { bg: "var(--blue)", ink: "#fff", label: "var(--butter)", art: "scallop" },
   sys: { bg: "var(--mint)", ink: "var(--ink)", label: "var(--butter)", art: "rings" },
@@ -879,6 +907,10 @@ function Front({ c, i, t }) {
     rings: h("svg", { className: "fa", viewBox: "0 0 100 100", style: { width: "84%", right: "-20%", bottom: "-24%" }, "aria-hidden": true }, [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(q => h("circle", { key: r + "-" + q, cx: 12 + q * 25, cy: 12 + r * 25, r: 9, fill: (r + q) % 3 ? "none" : "var(--butter)", stroke: "var(--butter)", strokeWidth: 3 })))),
     rep: h("div", { className: "fa", style: { color: "var(--blue)", width: "70%", right: "-8%", bottom: "-10%" } }, h(Rep, { strokeWidth: 4.6 })),
     q: h("span", { className: "fa fq", "aria-hidden": true }, "?"),
+    person: h("svg", { className: "fa", viewBox: "0 0 100 100", style: { width: "64%", right: "-6%", bottom: "-16%" }, "aria-hidden": true },
+      h("circle", { cx: 50, cy: 50, r: 46, fill: "none", stroke: "var(--butter)", strokeWidth: 3, strokeDasharray: "2 7", strokeLinecap: "round" }),
+      h("circle", { cx: 50, cy: 38, r: 15, fill: "var(--mint)" }),
+      h("path", { d: "M22 86c0-17 12.5-28 28-28s28 11 28 28z", fill: "var(--mint)" })),
     grid: h("svg", { className: "fa", viewBox: "0 0 100 100", style: { width: "56%", right: "7%", bottom: "7%" }, "aria-hidden": true }, [0, 1, 2].map(r => [0, 1, 2].map(q => h("g", { key: r + "-" + q, transform: `translate(${q * 34} ${r * 34}) scale(.32)`, fill: "var(--butter)" }, [0, 60, 120].map(d => h("rect", { key: d, x: 41, y: 4, width: 18, height: 92, rx: 9, transform: `rotate(${d} 50 50)` })))))),
   }[A.art];
   return h("span", { className: "fr", style: { background: A.bg, color: A.ink } },
@@ -983,12 +1015,12 @@ function Shelf({ D, t, lang, openCase, setBusy }) {
               h("div", { className: "btop" }, h("span", null, L.side), h("span", null, "BENDY ON REPEAT"), h("button", { className: "bx", onClick: close, "aria-label": L.close }, h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", "aria-hidden": true }, h("path", { d: "M6 6l12 12M18 6L6 18" })))),
               h("h3", { id: "bt", className: "bh" }, t(c.name)),
               h("div", { className: "bgrid" },
-                h("div", { className: "bnotes" }, h("small", null, L.notes), h("p", null, t(c.desc)),
+                h("div", { className: "bnotes" }, h("small", null, L.notes), c.msg && h("p", { className: "bmsg" }, t(c.msg)), h("p", null, t(c.desc)),
                   flow && h("figure", null, h("img", { src: D.img[flow[1]], alt: "" }), h("figcaption", null, L.from + " · " + t(flow[0].name)))),
                 h("div", { className: "btr" }, h("small", null, L.tracks),
                   projs.length ? h("ol", null, projs.map((p, k) => h("li", { key: p.id },
                     h("button", { onClick: e => openCase(p.id, e.currentTarget) },
-                      h("i", null, "A" + (k + 1)), h("span", null, h("b", null, t(p.name)), p.status && h("em", null, t(D.status[p.status]))), h("u", { "aria-hidden": true }, "↗")))))
+                      h("i", null, "A" + (k + 1)), h("span", null, h("b", null, t(p.name)), c.tl && c.tl[p.id] ? h(Fragment, null, h("em", { className: "tlk" }, t(c.tl[p.id][0])), h("small", { className: "tld" }, t(c.tl[p.id][1]))) : p.status && h("em", null, t(D.status[p.status]))), h("u", { "aria-hidden": true }, "↗")))))
                     : h("p", { className: "bnone" }, t(c.note) || L.none))),
               h("div", { className: "bfoot" }, h("span", null, L.made), h("span", null, "33⅓ RPM · Stereo"), h("span", null, "℗ © 2026 Bendy"))))))));
 }
@@ -1057,7 +1089,7 @@ function Site({ D, lang, setLang, init }) {
   const base = D.proj.map(p => p.id);
   const [order, setOrder] = useState(base), [shuffle, setShuffle] = useState(false), [repeat, setRepeat] = useState(true);
   const [playing, setPlaying] = useState(() => !reduce()), [cur, setCur] = useState(0);
-  const [open, setOpen] = useState(init.open || null), [cap, setCap] = useState(init.cap || D.caps[0].id), [active, setActive] = useState("work");
+  const [open, setOpen] = useState(init.open || null), [cap, setCap] = useState(init.cap || D.caps[0].id), [active, setActive] = useState(null);
   const [K, setK] = useState(4), [album, setAlbum] = useState(false), headRef = useRef();
   const view = useRef(), track = useRef(), opener = useRef(null), wasPlaying = useRef(false);
   const eng = useRef({ off: 0, speed: 26, hover: false, focus: false, touch: false, overlay: false, tween: null, step: 1, seqW: 1, vw: 1, pad: 0, cw: 1, n: base.length, cur: -1, playing: !reduce(), repeat: true, dragged: false });
@@ -1065,9 +1097,21 @@ function Site({ D, lang, setLang, init }) {
   useEffect(() => { window.claude?.hot?.snapshot?.(() => ref.current); }, []);
   useEffect(() => { eng.current.playing = playing; }, [playing]);
   useEffect(() => {
-    const vis = {}, io = new IntersectionObserver(es => { es.forEach(e => vis[e.target.id] = e.isIntersecting); const a = [...D.ui.nav].reverse().find(([id]) => vis[id]); if (a) setActive(a[0]); }, { rootMargin: "-40% 0px -55% 0px" });
-    D.ui.nav.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
-    return () => io.disconnect();
+    // Active nav item: the last section whose top has passed 40% of the screen height.
+    // Above that, Capabilities is active once it shows on screen (it shares the first screen with the hero); at the page end, Contact.
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const line = innerHeight * .4, ids = D.ui.nav.map(([id]) => id);
+      let a = null;
+      ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) a = id; });
+      if (!a) { const f = document.getElementById(ids[0]); if (f && f.getBoundingClientRect().top < innerHeight - 80) a = ids[0]; }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = ids[ids.length - 1];
+      setActive(a);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    pick(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, []);
 
   /* Gallery engine: one transform per frame, no React renders while moving */
@@ -1192,15 +1236,17 @@ function Site({ D, lang, setLang, init }) {
   return h(Fragment, null,
     h("header", { inert: open ? "" : undefined }, h("div", { className: "wrap top" },
       h("button", { className: "logo", onClick: () => scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" }), "aria-label": "BENDY ON REPEAT" }, h(MiniPlayer), h("span", null, "BENDY ON REPEAT")),
-      h("nav", { "aria-label": lang === "th" ? "ส่วนของหน้า" : "Sections" }, D.ui.nav.map(([id, l]) => h("button", { key: id, "aria-current": active === id, onClick: () => to(id) }, t(l)))),
+      h("nav", { "aria-label": lang === "th" ? "ส่วนของหน้า" : "Sections" }, D.ui.nav.map(([id, l]) => h("button", { key: id, "aria-current": active === id, onClick: () => to(id) }, t(l))),
+        h("a", { className: "navx", href: RESUME, target: "_blank", rel: "noopener noreferrer", "aria-label": lang === "th" ? "เรซูเม่ (เปิดในแท็บใหม่)" : "Resume (opens in a new tab)" }, lang === "th" ? "เรซูเม่" : "Resume", h("span", { "aria-hidden": true }, " ↗"))),
       h(Lang, { lang, setLang, label: lang === "th" ? "ภาษา" : "Language" }))),
     h("main", { inert: open ? "" : undefined },
+      h("div", { className: "fold" },
       h("section", { className: "intro wrap", "aria-labelledby": "ih", "data-anchor": "intro" }, h("div", { className: "ig" },
         h("div", null,
           h("p", { className: "hello" }, h("span", { "aria-hidden": true }, "👋🏻 "), t(S.intro.hello).replace(/(Bendy|เบนดี้)(?! \()/, "$1 (Orawan Somsri)")),
-          h("h1", { id: "ih", ref: headRef, className: "loop d" }, h("span", { className: "l1" }, t(S.intro.line)), " ", h("span", { className: "l1 k2" }, t(S.intro.now)))),
+          h("h1", { id: "ih", ref: headRef, className: "loop d" }, h("span", { className: "l1" }, hiLine(t(S.intro.line))), " ", h("span", { className: "l1 k2" }, t(S.intro.now)))),
         null)),
-      h(Shelf, { D, t, lang, openCase, setBusy: v => { E.overlay = v || !!open; setAlbum(v); } }),
+      h(Shelf, { D, t, lang, openCase, setBusy: v => { E.overlay = v || !!open; setAlbum(v); } })),
       h("section", { id: "work", "aria-labelledby": "wh", "data-anchor": "work" },
         h("div", { className: "wrap wh" }, h("h2", { id: "wh" }, t(D.ui.work_h)), h("span", null, t(D.ui.count).replace("{n}", order.length))),
         h("div", { ref: view, className: "gv", role: "group", "aria-roledescription": "carousel", "aria-label": t(D.ui.mp.gallery), onFocus: onFocusIn, onBlur: onFocusOut },
@@ -1215,10 +1261,20 @@ function Site({ D, lang, setLang, init }) {
           h("h2", { id: "cth", className: "ch d" }, t(S.contact.h)),
           h("div", { className: "cbody" },
             h("p", null, t(S.contact.p)),
-            h("div", { className: "acts" }, S.contact.acts.map((a, i) => i === 2 ? h("a", { key: i, href: LINKEDIN, target: "_blank", rel: "noopener noreferrer" }, t(a) + " ↗", h("small", null, "linkedin.com/in/benn-orawan")) : i === 1 ? h("a", { key: i, href: RESUME, target: "_blank", rel: "noopener noreferrer" }, t(a).replace(/Résumé/g, "Resume").replace(/résumé/g, "resume") + " ↗", h("small", null, "Google Drive")) : i === 0 ? h("a", { key: i, href: "mailto:benorwn@gmail.com" }, t(a), h("small", null, "benorwn@gmail.com")) : h("span", { key: i }, t(a), h("small", null, t(D.ui.nolink)))))),
+            h("div", { className: "acts" }, S.contact.acts.map((a, i) => i === 2 ? h("a", { key: i, href: LINKEDIN, target: "_blank", rel: "noopener noreferrer" }, t(a) + " ↗", h("small", null, "linkedin.com/in/benn-orawan")) : i === 1 ? h("a", { key: i, href: RESUME, target: "_blank", rel: "noopener noreferrer" }, t(a).replace(/Résumé/g, "Resume").replace(/résumé/g, "resume") + " ↗", h("small", null, "Google Drive")) : i === 0 ? h(Fragment, { key: i }, h("a", { href: "mailto:benorwn@gmail.com" }, t(a), h("small", null, "benorwn@gmail.com")), h("a", { href: "tel:+66811442959", "aria-label": (lang === "th" ? "โทร " : "Call ") + "+66 81 144 2959" }, lang === "th" ? "โทร" : "Call", h("small", null, "+66 81 144 2959"))) : h("span", { key: i }, t(a), h("small", null, t(D.ui.nolink)))))),
           h("footer", null, h("span", null, t(S.contact.foot)))))),
     h(Mini, { D, t, order, cur: Math.max(0, cur), playing, shuffle, repeat, hidden: !!open || album, act }),
     open && h(Overlay, { id: open, order, D, t, close: closeCase, go: goCase }));
+}
+
+// Hero title: "\n" = line break, [[m:…]] mint, [[b:…]] brown. Text outside a marker keeps its own spaces.
+function hiLine(str) {
+  const lines = str.split("\n");
+  return lines.map((ln, i) => h("span", { key: i, className: "hl" },
+    (i < lines.length - 1 ? ln + " " : ln).split(/(\[\[[mb]:[^\]]+\]\])/).filter(Boolean).map((part, k) => {
+      const m = part.match(/^\[\[([mb]):([^\]]+)\]\]$/);
+      return m ? h("span", { key: k, className: m[1] === "m" ? "hm" : "hb" }, m[2]) : part;
+    })));
 }
 
 function App({ init }) {
